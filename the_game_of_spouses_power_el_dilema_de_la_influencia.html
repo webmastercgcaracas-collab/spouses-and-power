@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Game of Spouses &amp; Power | Visión y Fórmula — El Dilema de la Influencia</title>
+  <!-- Tipografías institucionales: Roboto y JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    @layer reset, tokens, layout, components, utilities;
+
+    @layer reset {
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        font-size: 16px;
+        scroll-behavior: smooth;
+      }
+      body {
+        min-height: 100dvh;
+        font-family: var(--font-sans);
+        color: var(--ink-primary);
+        background-color: var(--paper-base);
+        background-image:
+          radial-gradient(rgba(29, 53, 87, 0.045) 1px, transparent 0),
+          radial-gradient(rgba(27, 67, 50, 0.04) 1px, transparent 0),
+          linear-gradient(180deg, var(--paper-light) 0%, var(--paper-base) 55%, var(--paper-shade) 100%);
+        background-size: 26px 26px, 38px 38px, 100% 100%;
+        background-position: 0 0, 13px 13px, 0 0;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, select, input {
+        font-family: inherit;
+        color: inherit;
+      }
+    }
+
+    @layer tokens {
+      :root {
+        /* Paleta Institucional Visión y Fórmula */
+        --paper-light: #FAF7F0;
+        --paper-base: #F5F1E6;
+        --paper-shade: #EAE3D2;
+        --paper-card: #FCFBF7;
+
+        --brand-green: #1B4332;
+        --brand-green-mid: #2D6A4F;
+        --brand-green-soft: rgba(27, 67, 50, 0.09);
+
+        --brand-blue: #1D3557;
+        --brand-blue-mid: #2B4C7E;
+        --brand-blue-soft: rgba(29, 53, 87, 0.09);
+
+        --brand-silver: #8D99AE;
+        --brand-silver-mid: #ADB5BD;
+        --brand-silver-border: #C8D0D8;
+
+        --ink-primary: #1A222B;
+        --ink-secondary: #3E4B59;
+        --ink-muted: #5F6E7D;
+
+        --status-ok: #1B6B4A;
+        --status-ok-bg: #E3F3EC;
+        --status-warn: #9A5B13;
+        --status-warn-bg: #FDF2E2;
+        --status-danger: #9B2226;
+        --status-danger-bg: #FBE9E9;
+
+        --font-sans: 'Roboto', system-ui, -apple-system, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+        --radius-sm: 6px;
+        --radius-md: 10px;
+        --radius-lg: 14px;
+
+        --shadow-dossier:
+          0 1px 2px rgba(29, 53, 87, 0.06),
+          0 10px 26px -5px rgba(29, 53, 87, 0.11),
+          inset 0 0 0 1px rgba(200, 208, 216, 0.72);
+        --shadow-elevated: 0 16px 36px -8px rgba(29, 53, 87, 0.22);
+      }
+    }
+
+    @layer layout {
+      .app-shell {
+        width: min(1100px, 94vw);
+        margin: 0 auto;
+        padding: clamp(1rem, 2.5vw, 2rem) 0 4rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      /* Encabezado Institucional */
+      .institutional-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.85rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 2px solid var(--brand-blue);
+      }
+
+      .brand-cluster {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+      }
+
+      .brand-emblem {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--brand-green) 0%, var(--brand-blue) 100%);
+        color: var(--paper-light);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: 0.05em;
+        border: 2px solid var(--brand-silver-mid);
+        box-shadow: 0 3px 10px rgba(27, 67, 50, 0.25);
+        flex-shrink: 0;
+      }
+
+      .brand-meta .series-tag {
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--brand-green-mid);
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+      }
+
+      .brand-meta h1 {
+        font-size: clamp(1.12rem, 2.2vw, 1.48rem);
+        font-weight: 700;
+        color: var(--brand-blue);
+        line-height: 1.2;
+      }
+
+      .header-tools {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.55rem;
+      }
+
+      .dossier-code {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--brand-blue);
+        border: 1.5px solid var(--brand-silver-border);
+        background: var(--paper-card);
+        padding: 0.32rem 0.65rem;
+        border-radius: var(--radius-sm);
+      }
+
+      /* HUD Persistente */
+      .hud-panel {
+        position: sticky;
+        top: 0.65rem;
+        z-index: 30;
+        background: var(--paper-card);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-dossier);
+        border-left: 5px solid var(--brand-green);
+        padding: 0.75rem 1.1rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+        align-items: center;
+        gap: 0.85rem;
+      }
+
+      .hud-panel[hidden] {
+        display: none;
+      }
+
+      .hud-cell {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+
+      .hud-label {
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-muted);
+      }
+
+      .hud-val {
+        font-size: 0.94rem;
+        font-weight: 700;
+        color: var(--brand-blue);
+      }
+
+      .timer-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .timer-clock {
+        font-family: var(--font-mono);
+        font-size: 1.18rem;
+        font-weight: 700;
+        color: var(--brand-green);
+        background: var(--brand-green-soft);
+        padding: 0.15rem 0.55rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(27, 67, 50, 0.25);
+        transition: all 0.25s ease;
+      }
+
+      .timer-clock.is-warn {
+        color: var(--status-warn);
+        background: var(--status-warn-bg);
+        border-color: rgba(154, 91, 19, 0.35);
+      }
+
+      .timer-clock.is-crit {
+        color: var(--status-danger);
+        background: var(--status-danger-bg);
+        border-color: rgba(155, 34, 38, 0.4);
+        animation: pulseTimer 1s infinite;
+      }
+
+      .delta-pill {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 0.14rem 0.45rem;
+        border-radius: 999px;
+        opacity: 0;
+        transform: translateY(4px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        pointer-events: none;
+      }
+
+      .delta-pill.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .delta-pill.plus {
+        background: var(--status-ok-bg);
+        color: var(--status-ok);
+        border: 1px solid rgba(27, 107, 74, 0.3);
+      }
+
+      .delta-pill.minus {
+        background: var(--status-danger-bg);
+        color: var(--status-danger);
+        border: 1px solid rgba(155, 34, 38, 0.3);
+      }
+
+      .mini-meter {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .mini-meter-track {
+        flex: 1;
+        height: 8px;
+        background: #DCE2E7;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .mini-meter-fill {
+        height: 100%;
+        border-radius: 999px;
+        transition: width 0.35s ease, background-color 0.35s ease;
+      }
+
+      .mini-meter-num {
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        font-weight: 700;
+        min-width: 3ch;
+        text-align: right;
+      }
+
+      .hud-cta {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      /* Contenedor Principal */
+      .dossier-main {
+        background: var(--paper-card);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-dossier);
+        padding: clamp(1.25rem, 3vw, 2.25rem);
+        border-top: 4px solid var(--brand-blue);
+        position: relative;
+      }
+
+      .view-section[hidden] {
+        display: none;
+      }
+    }
+
+    @layer components {
+      /* Botones */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        padding: 0.7rem 1.3rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.92rem;
+        font-weight: 500;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: transform 0.14s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn:focus-visible, select:focus-visible {
+        outline: 3px solid var(--brand-blue-mid);
+        outline-offset: 2px;
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(180deg, var(--brand-green-mid) 0%, var(--brand-green) 100%);
+        color: #FFFFFF;
+        box-shadow: 0 3px 10px rgba(27, 67, 50, 0.26);
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(180deg, #357A5B 0%, var(--brand-green-mid) 100%);
+      }
+
+      .btn-secondary {
+        background: linear-gradient(180deg, var(--brand-blue-mid) 0%, var(--brand-blue) 100%);
+        color: #FFFFFF;
+        box-shadow: 0 3px 10px rgba(29, 53, 87, 0.24);
+      }
+
+      .btn-secondary:hover {
+        background: linear-gradient(180deg, #345B94 0%, var(--brand-blue-mid) 100%);
+      }
+
+      .btn-outline {
+        background: var(--paper-light);
+        color: var(--brand-blue);
+        border-color: var(--brand-silver-border);
+      }
+
+      .btn-outline:hover {
+        background: var(--brand-blue-soft);
+        border-color: var(--brand-blue);
+      }
+
+      .btn-compact {
+        padding: 0.45rem 0.85rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+
+      /* Tipografía de Expediente */
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--brand-green-mid);
+        margin-bottom: 0.3rem;
+      }
+
+      .section-heading {
+        font-size: clamp(1.32rem, 2.5vw, 1.82rem);
+        font-weight: 700;
+        color: var(--brand-blue);
+        margin-bottom: 0.8rem;
+        line-height: 1.25;
+      }
+
+      .lead-paragraph {
+        font-size: 1rem;
+        color: var(--ink-secondary);
+        margin-bottom: 1.35rem;
+        max-width: 82ch;
+      }
+
+      /* Grids con Subgrid para tarjetas alineadas */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+        gap: 1rem;
+        margin: 1.25rem 0;
+      }
+
+      .subgrid-card {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+        gap: 0.65rem;
+        background: var(--paper-light);
+        border: 1.5px solid var(--brand-silver-border);
+        border-radius: var(--radius-md);
+        padding: 1.05rem 1.15rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .subgrid-card:hover {
+        border-color: var(--brand-blue-mid);
+      }
+
+      .info-box {
+        background: var(--paper-light);
+        border: 1px solid var(--brand-silver-border);
+        border-radius: var(--radius-md);
+        padding: 1.1rem 1.2rem;
+      }
+
+      .info-box h3 {
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: var(--brand-blue);
+        margin-bottom: 0.55rem;
+      }
+
+      .record-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        background: linear-gradient(90deg, rgba(27, 67, 50, 0.08) 0%, rgba(29, 53, 87, 0.08) 100%);
+        border: 1px solid var(--brand-silver-border);
+        border-radius: var(--radius-md);
+        padding: 0.8rem 1.1rem;
+        margin-bottom: 1.25rem;
+        font-size: 0.9rem;
+      }
+
+      .rank-table {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        font-size: 0.86rem;
+      }
+
+      .rank-table li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.35rem 0.6rem;
+        background: var(--paper-card);
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(200, 208, 216, 0.7);
+      }
+
+      .tag-pill {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 0.14rem 0.48rem;
+        border-radius: 999px;
+        background: var(--brand-blue-soft);
+        color: var(--brand-blue);
+      }
+
+      /* NIVEL 1: Tablero de Dos Niveles (Putnam) */
+      .intel-excerpt {
+        font-size: 0.88rem;
+        color: var(--ink-secondary);
+        background: var(--paper-card);
+        padding: 0.7rem 0.8rem;
+        border-left: 3px solid var(--brand-green-mid);
+        border-radius: 4px;
+      }
+
+      .vector-select {
+        width: 100%;
+        padding: 0.5rem 0.6rem;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--brand-blue);
+        background: #FFFFFF;
+        border: 1.5px solid var(--brand-silver-border);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+      }
+
+      .vector-select.is-ok {
+        border-color: var(--status-ok);
+        background: var(--status-ok-bg);
+        color: var(--status-ok);
+      }
+
+      .vector-select.is-err {
+        border-color: var(--status-danger);
+        background: var(--status-danger-bg);
+        color: var(--status-danger);
+      }
+
+      .winset-box {
+        background: #F4F1E6;
+        border: 1.5px solid var(--brand-silver-border);
+        border-left: 5px solid var(--brand-blue);
+        border-radius: var(--radius-md);
+        padding: 1.15rem 1.25rem;
+        margin-top: 1.25rem;
+      }
+
+      .winset-box h3 {
+        font-size: 1rem;
+        color: var(--brand-blue);
+        margin-bottom: 0.45rem;
+      }
+
+      .winset-options {
+        display: grid;
+        gap: 0.55rem;
+        margin-top: 0.75rem;
+      }
+
+      .winset-option {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        padding: 0.65rem 0.85rem;
+        background: var(--paper-card);
+        border: 1.5px solid var(--brand-silver-border);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        font-size: 0.89rem;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      .winset-option:hover {
+        border-color: var(--brand-green-mid);
+      }
+
+      .winset-option input[type="radio"] {
+        margin-top: 0.22rem;
+        accent-color: var(--brand-green);
+      }
+
+      /* NIVEL 2: Danza en los Salones (Dual Track) */
+      .dual-track-arena {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.1rem;
+        margin: 1.1rem 0;
+      }
+
+      .track-column {
+        background: var(--paper-light);
+        border: 1.5px solid var(--brand-silver-border);
+        border-radius: var(--radius-md);
+        padding: 1.1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .track-column.formal-track {
+        border-top: 4px solid var(--brand-blue);
+      }
+
+      .track-column.informal-track {
+        border-top: 4px solid var(--brand-green);
+      }
+
+      .track-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .track-header h3 {
+        font-size: 0.98rem;
+        color: var(--ink-primary);
+      }
+
+      .track-choice-btn {
+        text-align: left;
+        width: 100%;
+        padding: 0.8rem 0.95rem;
+        background: var(--paper-card);
+        border: 1.5px solid var(--brand-silver-border);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: all 0.16s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .track-choice-btn:hover {
+        border-color: var(--brand-blue-mid);
+      }
+
+      .track-choice-btn[aria-pressed="true"] {
+        border-color: var(--brand-green);
+        background: rgba(27, 67, 50, 0.08);
+        box-shadow: inset 0 0 0 1px var(--brand-green);
+      }
+
+      .track-choice-btn strong {
+        font-size: 0.9rem;
+        color: var(--brand-blue);
+      }
+
+      .track-choice-btn span {
+        font-size: 0.84rem;
+        color: var(--ink-secondary);
+      }
+
+      /* NIVEL 3: Crisis en Tiempo Real */
+      .crisis-brief {
+        background: #F4F0E4;
+        border-left: 5px solid var(--brand-green);
+        border-radius: var(--radius-md);
+        padding: 1.15rem 1.25rem;
+        margin-bottom: 1.15rem;
+      }
+
+      .crisis-brief h3 {
+        font-size: 1.05rem;
+        color: var(--brand-blue);
+        margin-bottom: 0.45rem;
+      }
+
+      .crisis-choices {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .crisis-choice-card {
+        text-align: left;
+        background: var(--paper-card);
+        border: 1.5px solid var(--brand-silver-border);
+        border-radius: var(--radius-md);
+        padding: 1rem 1.15rem;
+        cursor: pointer;
+        transition: border-color 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .crisis-choice-card:hover {
+        border-color: var(--brand-green-mid);
+        background: rgba(27, 67, 50, 0.04);
+        transform: translateX(3px);
+      }
+
+      .crisis-choice-card strong {
+        font-size: 0.97rem;
+        color: var(--ink-primary);
+      }
+
+      .crisis-choice-card p {
+        font-size: 0.87rem;
+        color: var(--ink-secondary);
+      }
+
+      /* Feedback Doctrinal */
+      .doctrine-feedback {
+        margin-top: 1.25rem;
+        border-radius: var(--radius-md);
+        padding: 1.15rem 1.25rem;
+        border-left: 5px solid var(--status-ok);
+        background: var(--status-ok-bg);
+      }
+
+      .doctrine-feedback.is-error {
+        border-left-color: var(--status-danger);
+        background: var(--status-danger-bg);
+      }
+
+      .doctrine-feedback h4 {
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--brand-blue);
+        margin-bottom: 0.35rem;
+      }
+
+      .doctrine-feedback p {
+        font-size: 0.91rem;
+        color: var(--ink-primary);
+        margin-bottom: 0.75rem;
+      }
+
+      /* Pantalla Final */
+      .diploma-card {
+        border: 2px solid var(--brand-blue);
+        outline: 4px double var(--brand-silver);
+        outline-offset: -8px;
+        background: linear-gradient(180deg, #FCFBF7 0%, #F3EDE0 100%);
+        border-radius: var(--radius-md);
+        padding: clamp(1.35rem, 3vw, 2.25rem);
+        margin: 1rem 0 1.4rem;
+      }
+
+      .diploma-rank {
+        font-size: clamp(1.35rem, 2.9vw, 1.9rem);
+        font-weight: 700;
+        color: var(--brand-green);
+        margin: 0.25rem 0 0.35rem;
+      }
+
+      .leadership-archetype {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 0.25rem 0.65rem;
+        border-radius: var(--radius-sm);
+        background: var(--brand-blue-soft);
+        color: var(--brand-blue);
+        margin-bottom: 0.85rem;
+      }
+
+      .final-metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+        gap: 0.85rem;
+        margin: 1.1rem 0;
+      }
+
+      .metric-tile {
+        background: var(--paper-card);
+        border: 1px solid var(--brand-silver-border);
+        border-radius: var(--radius-sm);
+        padding: 0.8rem;
+        text-align: center;
+      }
+
+      .metric-tile .num {
+        font-family: var(--font-mono);
+        font-size: 1.22rem;
+        font-weight: 700;
+        color: var(--brand-blue);
+      }
+
+      .metric-tile .cap {
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        letter-spacing: 0.05em;
+      }
+
+      .level-breakdown {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 0.85rem;
+        font-size: 0.88rem;
+      }
+
+      .level-breakdown li {
+        padding: 0.55rem 0.75rem;
+        background: var(--paper-card);
+        border: 1px solid var(--brand-silver-border);
+        border-radius: var(--radius-sm);
+      }
+
+      /* Modales Nativos <dialog> */
+      dialog.vf-dialog {
+        margin: auto;
+        width: min(560px, 92vw);
+        border: none;
+        border-top: 5px solid var(--brand-blue);
+        border-radius: var(--radius-lg);
+        background: var(--paper-card);
+        color: var(--ink-primary);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-elevated);
+      }
+
+      dialog.vf-dialog::backdrop {
+        background: rgba(29, 53, 87, 0.58);
+        backdrop-filter: blur(2px);
+      }
+
+      .dialog-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.85rem;
+        border-bottom: 1px solid var(--brand-silver-border);
+        padding-bottom: 0.55rem;
+      }
+
+      .dialog-top h3 {
+        font-size: 1.08rem;
+        color: var(--brand-blue);
+      }
+
+      .glossary-entry {
+        margin-bottom: 0.85rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px dashed var(--brand-silver-border);
+      }
+
+      .glossary-entry:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .glossary-entry h4 {
+        font-size: 0.92rem;
+        color: var(--brand-green);
+        margin-bottom: 0.2rem;
+      }
+
+      .glossary-entry p {
+        font-size: 0.86rem;
+        color: var(--ink-secondary);
+      }
+
+      .dialog-footer {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 1.2rem;
+      }
+
+      .action-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 1.3rem;
+      }
+
+      .status-note {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--status-ok);
+      }
+
+      @keyframes pulseTimer {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.62; }
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Encabezado Institucional Visión y Fórmula -->
+    <header class="institutional-header">
+      <div class="brand-cluster">
+        <div class="brand-emblem" aria-hidden="true">V&amp;F</div>
+        <div class="brand-meta">
+          <div class="series-tag">Visión y Fórmula &bull; Serie Relaciones Internacionales (Juego III)</div>
+          <h1>The Game of Spouses &amp; Power: El Dilema de la Influencia</h1>
+        </div>
+      </div>
+      <div class="header-tools">
+        <button type="button" id="btnOpenGlossary" class="btn btn-outline btn-compact">
+          Glosario FPA
+        </button>
+        <span class="dossier-code">EXPEDIENTE // CORREDOR NORTE-03</span>
+      </div>
+    </header>
+
+    <!-- Barra Persistente de Estado (HUD) -->
+    <section id="hudPanel" class="hud-panel" aria-label="Indicadores estratégicos" hidden>
+      <div class="hud-cell">
+        <span class="hud-label">Fase y Escalafón</span>
+        <span class="hud-val" id="hudStageRank">Nivel 1/3 &bull; Agregado Junior</span>
+      </div>
+
+      <div class="hud-cell">
+        <span class="hud-label">Anticipación Estratégica</span>
+        <div class="timer-group">
+          <span id="hudClock" class="timer-clock" role="timer" aria-live="off">03:20</span>
+          <span id="hudDelta" class="delta-pill" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="hud-cell">
+        <span class="hud-label">Cohesión del Binomio</span>
+        <div class="mini-meter">
+          <div class="mini-meter-track">
+            <div id="cohesionBar" class="mini-meter-fill" style="width: 70%; background: var(--brand-green-mid);"></div>
+          </div>
+          <span id="cohesionVal" class="mini-meter-num">70%</span>
+        </div>
+      </div>
+
+      <div class="hud-cell">
+        <span class="hud-label">Credibilidad Internacional</span>
+        <div class="mini-meter">
+          <div class="mini-meter-track">
+            <div id="credibilityBar" class="mini-meter-fill" style="width: 70%; background: var(--brand-blue-mid);"></div>
+          </div>
+          <span id="credibilityVal" class="mini-meter-num">70%</span>
+        </div>
+      </div>
+
+      <div class="hud-cta">
+        <button type="button" id="btnRequestIntel" class="btn btn-outline btn-compact">
+          Dossier Inteligencia (-15s)
+        </button>
+      </div>
+    </section>
+
+    <!-- Área Principal del Expediente -->
+    <main class="dossier-main">
+      <!-- PANTALLA 0: BRIEFING EJECUTIVO -->
+      <section id="viewBriefing" class="view-section" aria-labelledby="briefingTitle">
+        <p class="eyebrow">Cumbre del Tratado Energético y de Control de Armamento &bull; Corredor Norte</p>
+        <h2 id="briefingTitle" class="section-heading">Poder Formal, Influencia Informal y Fricción Doméstica</h2>
+        <p class="lead-paragraph">
+          En la política exterior contemporánea, los tratados no se firman únicamente en la mesa plenaria. Mientras el <strong>Poder Formal</strong> (Embajador y Ministro en sesión oficial) responde ante el Senado, los ministerios sectoriales y las cámaras, el <strong>Poder Informal</strong> (el cónyuge estratégico y asesor en la sombra) opera en los salones privados donde se articulan las concesiones que nadie puede pronunciar en público.
+        </p>
+
+        <div id="recordStrip" class="record-strip" hidden>
+          <span><strong>Archivo de Cancillería:</strong> Mejor rango obtenido: <strong id="savedBestRank">—</strong></span>
+          <span>Récord de anticipación: <strong id="savedBestTime">—</strong></span>
+        </div>
+
+        <div class="cards-grid">
+          <article class="info-box">
+            <h3>Dinámica del Binomio Estratégico</h3>
+            <p style="font-size: 0.88rem; color: var(--ink-secondary);">
+              Deberás coordinar ambas esferas sin provocar ni una <strong>contradicción pública</strong> (que destruye la Credibilidad Internacional) ni una <strong>fractura interna</strong> (que hunde la Cohesión del Binomio y filtra agendas personales).
+            </p>
+          </article>
+
+          <article class="info-box">
+            <h3>Escalafón Diplomático (Visión y Fórmula)</h3>
+            <ul class="rank-table">
+              <li><span>4. Embajador Plenipotenciario</span> <span class="tag-pill">&ge;155s / 0 fallos</span></li>
+              <li><span>3. Consejero de Estado</span> <span class="tag-pill">&ge;105s</span></li>
+              <li><span>2. Oficial de Enlace Senior</span> <span class="tag-pill">&ge;55s</span></li>
+              <li><span>1. Agregado Junior</span> <span class="tag-pill">Base</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" id="btnStartGame" class="btn btn-primary">
+            Abrir Expediente de Cumbre
+          </button>
+        </div>
+      </section>
+
+      <!-- NIVEL 1: EL TABLERO DE DOS NIVELES (PUTNAM) -->
+      <section id="viewLevel1" class="view-section" aria-labelledby="l1Title" hidden>
+        <p class="eyebrow">Nivel 1 de 3 &bull; Diagnóstico de Agendas Cruzadas</p>
+        <h2 id="l1Title" class="section-heading">El Tablero de Dos Niveles (Robert Putnam)</h2>
+        <p class="lead-paragraph">
+          Antes de abrir la sesión plenaria del Corredor Norte, analiza los 4 extractos confidenciales interceptados por tu equipo. Clasifica el <strong>vector real de presión</strong> de cada pieza y determina cuál es la única <strong>Zona de Acuerdo Posible (Win-Set)</strong> ratificable por ambos Estados.
+        </p>
+
+        <div class="cards-grid" id="l1CardsContainer">
+          <!-- Ficha 1 -->
+          <article class="subgrid-card">
+            <div>
+              <span class="tag-pill">EXTRACTO A // DEP. ENERGÍA</span>
+              <h3 style="font-size: 0.96rem; margin-top: 0.4rem; color: var(--brand-blue);">Memorando Técnico de Suministro</h3>
+            </div>
+            <p class="intel-excerpt">
+              &ldquo;Nuestras reservas de gas licuado caerán por debajo del umbral crítico en invierno si no aseguramos el tránsito por el Corredor Norte antes de noviembre.&rdquo;
+            </p>
+            <div>
+              <label for="vecA" style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:0.25rem; color:var(--ink-muted);">VECTOR DE PRESIÓN:</label>
+              <select id="vecA" class="vector-select" data-expected="NIVEL_1">
+                <option value="">— Seleccionar vector —</option>
+                <option value="NIVEL_1">Interés Geoestratégico (Nivel I)</option>
+                <option value="NIVEL_2">Presión Doméstica (Nivel II)</option>
+                <option value="AGENDA_PERSONAL">Agenda Personal / Ambición</option>
+                <option value="SENUELO">Señuelo Mediático</option>
+              </select>
+            </div>
+          </article>
+
+          <!-- Ficha 2 -->
+          <article class="subgrid-card">
+            <div>
+              <span class="tag-pill">EXTRACTO B // COMITÉ SENATORIAL</span>
+              <h3 style="font-size: 0.96rem; margin-top: 0.4rem; color: var(--brand-blue);">Advertencia de Ratificación Interna</h3>
+            </div>
+            <p class="intel-excerpt">
+              &ldquo;El bloque industrial del Senado bloqueará cualquier tratado que reduzca nuestros sistemas antimisiles en la frontera sin inspecciones recíprocas verificables.&rdquo;
+            </p>
+            <div>
+              <label for="vecB" style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:0.25rem; color:var(--ink-muted);">VECTOR DE PRESIÓN:</label>
+              <select id="vecB" class="vector-select" data-expected="NIVEL_2">
+                <option value="">— Seleccionar vector —</option>
+                <option value="NIVEL_1">Interés Geoestratégico (Nivel I)</option>
+                <option value="NIVEL_2">Presión Doméstica (Nivel II)</option>
+                <option value="AGENDA_PERSONAL">Agenda Personal / Ambición</option>
+                <option value="SENUELO">Señuelo Mediático</option>
+              </select>
+            </div>
+          </article>
+
+          <!-- Ficha 3 -->
+          <article class="subgrid-card">
+            <div>
+              <span class="tag-pill">EXTRACTO C // NOTA RESERVADA</span>
+              <h3 style="font-size: 0.96rem; margin-top: 0.4rem; color: var(--brand-blue);">Apunte Privado del Operador Informal</h3>
+            </div>
+            <p class="intel-excerpt">
+              &ldquo;El Jefe de Gabinete intenta filtrar que el Embajador fracasa para posicionarse como próximo Secretario de Estado. No podemos darle titulares de debilidad.&rdquo;
+            </p>
+            <div>
+              <label for="vecC" style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:0.25rem; color:var(--ink-muted);">VECTOR DE PRESIÓN:</label>
+              <select id="vecC" class="vector-select" data-expected="AGENDA_PERSONAL">
+                <option value="">— Seleccionar vector —</option>
+                <option value="NIVEL_1">Interés Geoestratégico (Nivel I)</option>
+                <option value="NIVEL_2">Presión Doméstica (Nivel II)</option>
+                <option value="AGENDA_PERSONAL">Agenda Personal / Ambición</option>
+                <option value="SENUELO">Señuelo Mediático</option>
+              </select>
+            </div>
+          </article>
+
+          <!-- Ficha 4 -->
+          <article class="subgrid-card">
+            <div>
+              <span class="tag-pill">EXTRACTO D // PRENSA RIVAL</span>
+              <h3 style="font-size: 0.96rem; margin-top: 0.4rem; color: var(--brand-blue);">Titular Filtrado en Agencia Estatal</h3>
+            </div>
+            <p class="intel-excerpt">
+              &ldquo;Fuentes anónimas aseguran que el bloque rival movilizará tres flotas navales mañana mismo si no se firma una rendición arancelaria total.&rdquo;
+            </p>
+            <div>
+              <label for="vecD" style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:0.25rem; color:var(--ink-muted);">VECTOR DE PRESIÓN:</label>
+              <select id="vecD" class="vector-select" data-expected="SENUELO">
+                <option value="">— Seleccionar vector —</option>
+                <option value="NIVEL_1">Interés Geoestratégico (Nivel I)</option>
+                <option value="NIVEL_2">Presión Doméstica (Nivel II)</option>
+                <option value="AGENDA_PERSONAL">Agenda Personal / Ambición</option>
+                <option value="SENUELO">Señuelo Mediático</option>
+              </select>
+            </div>
+          </article>
+        </div>
+
+        <div class="winset-box">
+          <h3>Delimitación del Win-Set (Zona de Acuerdo Ratificable)</h3>
+          <p style="font-size: 0.88rem; color: var(--ink-secondary);">
+            Considerando el Nivel I (necesidad energética) y el Nivel II (exigencia senatorial de verificación), selecciona la fórmula donde se superponen los intereses ratificables de ambas partes:
+          </p>
+          <div class="winset-options" role="radiogroup" aria-label="Opciones de Win-Set">
+            <label class="winset-option">
+              <input type="radio" name="winsetChoice" value="A" />
+              <span><strong>Opción A:</strong> Desarme unilateral inmediato de nuestros sistemas antimisiles a cambio de una promesa verbal de suministro energético.</span>
+            </label>
+            <label class="winset-option">
+              <input type="radio" name="winsetChoice" value="B" />
+              <span><strong>Opción B:</strong> Acuerdo escalonado de tránsito energético vinculado a inspecciones técnicas conjuntas y congelamiento mutuo de nuevos despliegues.</span>
+            </label>
+            <label class="winset-option">
+              <input type="radio" name="winsetChoice" value="C" />
+              <span><strong>Opción C:</strong> Ruptura preventiva de la cumbre para satisfacer al ala más dura del Senado aunque las reservas invernales colapsen.</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="l1Feedback" class="doctrine-feedback" hidden></div>
+
+        <div class="action-bar">
+          <button type="button" id="btnVerifyL1" class="btn btn-primary">
+            Validar Mapa de Dos Niveles
+          </button>
+          <button type="button" id="btnGoL2" class="btn btn-secondary" hidden>
+            Entrar a Salones de Recepción &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- NIVEL 2: DANZA EN LOS SALONES DE RECEPCIÓN -->
+      <section id="viewLevel2" class="view-section" aria-labelledby="l2Title" hidden>
+        <p class="eyebrow">Nivel 2 de 3 &bull; Sincronización Asimétrica</p>
+        <h2 id="l2Title" class="section-heading">Danza en los Salones de Recepción (Formal vs. Informal)</h2>
+        <p class="lead-paragraph">
+          La cumbre entra en su fase crítica. Debes sincronizar simultáneamente la <strong>Pista A (Poder Formal en la mesa plenaria)</strong> y la <strong>Pista B (Poder Informal en la recepción privada)</strong> para que ambas acciones se refuercen mutuamente sin desautorizarse.
+        </p>
+
+        <div id="l2SceneHeader" class="info-box" style="border-left: 5px solid var(--brand-green);">
+          <!-- Renderizado dinámico de escena 1 o 2 -->
+        </div>
+
+        <div class="dual-track-arena">
+          <!-- Pista A: Formal -->
+          <div class="track-column formal-track">
+            <div class="track-header">
+              <h3>Pista A: Poder Formal (Mesa Plenaria)</h3>
+              <span class="tag-pill">CÁMARAS Y ACTAS</span>
+            </div>
+            <div id="formalOptionsList" style="display:flex; flex-direction:column; gap:0.6rem;"></div>
+          </div>
+
+          <!-- Pista B: Informal -->
+          <div class="track-column informal-track">
+            <div class="track-header">
+              <h3>Pista B: Poder Informal (Salón Privado)</h3>
+              <span class="tag-pill">CÓNYUGE / OPERADOR</span>
+            </div>
+            <div id="informalOptionsList" style="display:flex; flex-direction:column; gap:0.6rem;"></div>
+          </div>
+        </div>
+
+        <div id="l2Feedback" class="doctrine-feedback" hidden></div>
+
+        <div class="action-bar">
+          <button type="button" id="btnVerifyL2" class="btn btn-primary">
+            Ejecutar Maniobra Sincronizada
+          </button>
+          <button type="button" id="btnNextL2Scene" class="btn btn-secondary" hidden>
+            Siguiente Escena de Recepción &rarr;
+          </button>
+          <button type="button" id="btnGoL3" class="btn btn-secondary" hidden>
+            Afrontar Crisis de Filtración &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- NIVEL 3: LA CLÁUSULA SECRETA Y LA FILTRACIÓN -->
+      <section id="viewLevel3" class="view-section" aria-labelledby="l3Title" hidden>
+        <p class="eyebrow">Nivel 3 de 3 &bull; Gestión de Crisis en Tiempo Real</p>
+        <h2 id="l3Title" class="section-heading">La Cláusula Secreta y la Filtración</h2>
+        <p class="lead-paragraph">
+          A minutos del cierre de la cumbre, la frontera entre lo público y lo reservado se rompe. Tus decisiones definirán el destino del tratado, la supervivencia política del binomio y tu rango final.
+        </p>
+
+        <div id="l3RoundContainer"></div>
+
+        <div id="l3Feedback" class="doctrine-feedback" hidden></div>
+
+        <div class="action-bar">
+          <button type="button" id="btnFinishGame" class="btn btn-primary" hidden>
+            Cerrar Expediente y Emitir Evaluación Doctrinal &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- PANTALLA FINAL: EVALUACIÓN DOCTRINAL FPA -->
+      <section id="viewFinal" class="view-section" aria-labelledby="finalTitle" hidden>
+        <p class="eyebrow">Evaluación Académica &bull; Análisis de Política Exterior (FPA)</p>
+        <h2 id="finalTitle" class="section-heading">Dictamen Final: El Dilema de la Influencia</h2>
+
+        <div class="diploma-card">
+          <p class="eyebrow" style="margin-bottom: 0.1rem;">Cancillería Visión y Fórmula &mdash; Rango Conferido:</p>
+          <div id="finalRankOutput" class="diploma-rank">Embajador Plenipotenciario</div>
+          <div id="finalArchetypeBadge" class="leadership-archetype">Perfil: Equilibrista de Dos Niveles</div>
+          <p id="finalDoctrineNarrative" style="font-size: 0.95rem; color: var(--ink-secondary);"></p>
+
+          <div class="final-metrics">
+            <div class="metric-tile">
+              <div class="num" id="resTime">00:00</div>
+              <div class="cap">Anticipación Restante</div>
+            </div>
+            <div class="metric-tile">
+              <div class="num" id="resCohesion">85%</div>
+              <div class="cap">Cohesión del Binomio</div>
+            </div>
+            <div class="metric-tile">
+              <div class="num" id="resCredibility">90%</div>
+              <div class="cap">Credibilidad Internacional</div>
+            </div>
+          </div>
+
+          <h3 style="font-size: 0.94rem; color: var(--brand-blue); margin-top: 1rem;">Desglose Operativo por Fase:</h3>
+          <ul id="resBreakdownList" class="level-breakdown"></ul>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" id="btnRestartGame" class="btn btn-primary">
+            Nueva Simulación
+          </button>
+          <button type="button" id="btnCopyReport" class="btn btn-outline">
+            Copiar Dictamen al Portapapeles
+          </button>
+          <span id="copyStatus" class="status-note" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Nativo <dialog> 1: Dossier de Inteligencia / Pista Táctica -->
+  <dialog id="intelModal" class="vf-dialog" aria-labelledby="intelModalTitle">
+    <div class="dialog-top">
+      <h3 id="intelModalTitle">Dossier de Inteligencia Táctica</h3>
+    </div>
+    <p id="intelModalText" style="font-size: 0.92rem; color: var(--ink-secondary); line-height: 1.55;"></p>
+    <div class="dialog-footer">
+      <button type="button" id="btnCloseIntelModal" class="btn btn-secondary btn-compact">Cerrar Dossier</button>
+    </div>
+  </dialog>
+
+  <!-- Modal Nativo <dialog> 2: Glosario de Análisis de Política Exterior (FPA) -->
+  <dialog id="glossaryModal" class="vf-dialog" aria-labelledby="glossaryModalTitle">
+    <div class="dialog-top">
+      <h3 id="glossaryModalTitle">Marco Teórico: Análisis de Política Exterior (FPA)</h3>
+    </div>
+    <div>
+      <div class="glossary-entry">
+        <h4>1. Juego de Dos Niveles (Robert Putnam, 1988)</h4>
+        <p>
+          Toda negociación internacional ocurre simultáneamente en el <strong>Nivel I</strong> (mesa entre Estados) y el <strong>Nivel II</strong> (ratificación doméstica ante parlamentos, grupos de interés y opinión pública). Un acuerdo solo es viable dentro del <em>Win-Set</em> donde ambos tableros se solapan.
+        </p>
+      </div>
+      <div class="glossary-entry">
+        <h4>2. Modelo de Política Burocrática (Graham Allison)</h4>
+        <p>
+          La política exterior no es producto de un actor unitario monolítico, sino el resultado de negociaciones, rivalidades y ambiciones personales dentro del aparato estatal (&ldquo;donde te sientas determina lo que ves&rdquo;).
+        </p>
+      </div>
+      <div class="glossary-entry">
+        <h4>3. Poder Formal vs. Influencia Informal (Backchannel)</h4>
+        <p>
+          Mientras el poder formal fija límites jurídicos y proyecta legitimidad institucional, la influencia informal reduce los costes de audiencia y permite explorar concesiones mutuas sin comprometer prematuramente la investidura oficial.
+        </p>
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" id="btnCloseGlossaryModal" class="btn btn-primary btn-compact">Volver al Expediente</button>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ==========================================================================
+         CONSTANTES Y DATOS DE LA SIMULACIÓN
+         ========================================================================== */
+      const STORAGE_KEY = 'vf_spouses_power_record_v1';
+
+      const INTEL_HINTS = {
+        1: 'Pista Nivel 1 (Putnam): El Memorando de Energía responde a supervivencia material del Estado (Nivel I). La advertencia del Senado es ratificación interna (Nivel II). La nota del Jefe de Gabinete es ambición burocrática (Agenda Personal). El titular naval es intimidación propagandística (Señuelo Mediático). El Win-Set viable es la Opción B.',
+        2: 'Pista Nivel 2 (Sincronización): La regla de oro es firmeza institucional en la Pista Formal acompañada de flexibilidad creativa en la Pista Informal. Nunca desautorices en privado lo que firmaste en público, ni reveles en público un canal secreto.',
+        3: 'Pista Nivel 3 (Crisis): Ante una filtración, protege la cohesión del binomio asumiendo el marco político sin sacrificar a tu operador informal, y cierra el tratado con una salvaguarda parlamentaria que asegure la ratificación de Nivel II.'
+      };
+
+      const LEVEL2_SCENES = [
+        {
+          id: 1,
+          title: 'Escena 2.1: El Impasse sobre las Inspecciones Fronterizas',
+          context: 'En la sesión plenaria, el Ministro rival exige retirar los radares defensivos antes de firmar el tránsito energético. Si cedes en público, el Senado hundirá el tratado; si rechazas de plano, la delegación rival abandonará la cumbre.',
+          formalOptions: [
+            {
+              id: 'F1',
+              title: 'Reafirmar el compromiso de seguridad nacional con tono institucional serenamente firme',
+              desc: 'Declaras ante las cámaras que la defensa fronteriza es innegociable unilateralmente, pero dejas abierta la puerta a mecanismos técnicos bilaterales.'
+            },
+            {
+              id: 'F2',
+              title: 'Amenazar con abandonar el Corredor Norte si no retiran su exigencia en 10 minutos',
+              desc: 'Ultimátum público que enciende los titulares y encierra a ambas delegaciones.'
+            },
+            {
+              id: 'F3',
+              title: 'Aceptar en micrófono abierto la retirada parcial de radares para salvar la foto',
+              desc: 'Concesión pública inmediata sin contrapartida verificable.'
+            }
+          ],
+          informalOptions: [
+            {
+              id: 'I1',
+              title: 'Abordar al asesor jefe rival en la galería de arte con una fórmula de "Inspección Simétrica"',
+              desc: 'El operador informal sugiere en privado crear una comisión técnica conjunta que equivalga en la práctica a una verificación mutua sin llamarla desarme.'
+            },
+            {
+              id: 'I2',
+              title: 'Insinuar al enviado rival que el Embajador no tiene respaldo del Presidente',
+              desc: 'Socava la autoridad del socio formal para ganar simpatía personal.'
+            },
+            {
+              id: 'I3',
+              title: 'Guardar silencio absoluto y evitar todo contacto fuera de la mesa oficial',
+              desc: 'Deja toda la negociación atrapada en la rigidez de las actas públicas.'
+            }
+          ],
+          evaluate(fId, iId) {
+            if (fId === 'F1' && iId === 'I1') {
+              return {
+                ok: true,
+                timeDelta: +20,
+                cohesionDelta: +10,
+                credibilityDelta: +10,
+                styleTag: 'balanced',
+                title: 'Sincronización Magistral (+20s | +10% Cohesión | +10% Credibilidad)',
+                body: 'La firmeza serena en el pleno blindó tu frente interno (Nivel II), mientras la propuesta de "Inspección Simétrica" en el salón privado ofreció al rival una salida honrosa sin costes de audiencia.'
+              };
+            }
+            if (iId === 'I2') {
+              return {
+                ok: false,
+                timeDelta: -20,
+                cohesionDelta: -25,
+                credibilityDelta: -10,
+                styleTag: 'shadow',
+                title: 'Fractura del Binomio (-20s | -25% Cohesión)',
+                body: 'Desautorizar al titular formal ante una delegación extranjera destruye la cohesión interna y convierte a la misión en un actor dividido.'
+              };
+            }
+            if (fId === 'F3') {
+              return {
+                ok: false,
+                timeDelta: -20,
+                cohesionDelta: -10,
+                credibilityDelta: -20,
+                styleTag: 'rigid',
+                title: 'Concesión Pública Prematura (-20s | -20% Credibilidad)',
+                body: 'Ceder en público sin asegurar la ratificación senatorial provoca un rechazo inmediato en el Nivel II y debilita tu posición negociadora.'
+              };
+            }
+            return {
+              ok: false,
+              timeDelta: -15,
+              cohesionDelta: -5,
+              credibilityDelta: -15,
+              styleTag: 'rigid',
+              title: 'Asimetría Descoordinada (-15s | -15% Credibilidad)',
+              body: 'Faltó complementariedad entre el discurso oficial y la gestión reservada: sin un puente informal creativo o con un ultimátum público, la negociación se estanca.'
+            };
+          }
+        },
+        {
+          id: 2,
+          title: 'Escena 2.2: La Cena de Gala y el Factor del Jefe de Gabinete',
+          context: 'Durante la cena oficial, el enviado extranjero duda de que tu gobierno pueda cumplir lo pactado debido a las filtraciones de rivalidad interna dentro de tu propia administración.',
+          formalOptions: [
+            {
+              id: 'F1',
+              title: 'Brindar destacando el mandato constitucional claro y la unidad de la delegación',
+              desc: 'Proyecta continuidad institucional y respaldo directo de la Jefatura de Estado.'
+            },
+            {
+              id: 'F2',
+              title: 'Atacar públicamente en el brindis a los funcionarios que filtran noticias en la capital',
+              desc: 'Expone las luchas internas del gobierno frente a los invitados extranjeros.'
+            }
+          ],
+          informalOptions: [
+            {
+              id: 'I1',
+              title: 'Facilitar una charla breve y distendida entre el enviado rival y el Presidente de la Comisión Senatorial invitado',
+              desc: 'Conecta discretamente al actor de Nivel I con el garante real de ratificación del Nivel II.'
+            },
+            {
+              id: 'I2',
+              title: 'Prometer en secreto cláusulas adicionales no autorizadas por Cancillería',
+              desc: 'Compromete al Estado más allá de su mandato legal para cerrar la noche.'
+            }
+          ],
+          evaluate(fId, iId) {
+            if (fId === 'F1' && iId === 'I1') {
+              return {
+                ok: true,
+                timeDelta: +20,
+                cohesionDelta: +10,
+                credibilityDelta: +15,
+                styleTag: 'balanced',
+                title: 'Arquitectura de Confianza (+20s | +15% Credibilidad)',
+                body: 'Excelente uso del poder blando y la diplomacia social: al acercar discretamente al enviado rival con el liderazgo senatorial, demostraste que el acuerdo tiene viabilidad real en ambos niveles.'
+              };
+            }
+            return {
+              ok: false,
+              timeDelta: -20,
+              cohesionDelta: -15,
+              credibilityDelta: -15,
+              styleTag: fId === 'F2' ? 'rigid' : 'shadow',
+              title: 'Riesgo de Credibilidad (-20s)',
+              body: 'Exponer fisuras domésticas en un acto oficial o prometer concesiones sin respaldo institucional erosiona la fiabilidad del Estado como socio negociador.'
+            };
+          }
+        }
+      ];
+
+      const LEVEL3_ROUNDS = [
+        {
+          id: 1,
+          heading: 'Ronda 3.1: Filtración de Grabación en el Salón Privado',
+          brief: 'Un medio internacional publica un fragmento de audio sin contexto donde el operador informal menciona "flexibilidad en el calendario de radares" a cambio del gasoducto. El Jefe de Gabinete exige que desautorices y expulses de la cumbre a tu cónyuge/asesor.',
+          options: [
+            {
+              tag: 'SACRIFICIO DEL OPERADOR // RUPTURA INTERNA',
+              title: 'Desautorizar públicamente al operador informal y culparlo de actuar por cuenta propia',
+              desc: 'Calma momentáneamente a los críticos internos, pero fractura el binomio y deja al enviado extranjero sin interlocutor de confianza.',
+              timeDelta: -15,
+              cohesionDelta: -35,
+              credibilityDelta: -10,
+              ok: false,
+              styleTag: 'rigid',
+              analysis: 'Sacrificar al operador informal rompe la Cohesión del Binomio y envía la señal de que tu delegación carece de control interno.'
+            },
+            {
+              tag: 'CONTENCIÓN ESTRATÉGICA // UNIDAD DEL BINOMIO',
+              title: 'Emitir una aclaración técnica conjunta enmarcando el audio dentro de las "consultas exploratorias de verificación mutua"',
+              desc: 'Respaldas la integridad de tu equipo, reencuadras la frase dentro del mandato oficial y mantienes abierto el canal privado.',
+              timeDelta: +15,
+              cohesionDelta: +15,
+              credibilityDelta: +10,
+              ok: true,
+              styleTag: 'balanced',
+              analysis: 'Respuesta óptima: Absorbes el golpe mediático sin fracturar el binomio y reintegras la conversación informal dentro de la legitimidad del Nivel I.'
+            },
+            {
+              tag: 'CONTRAATAQUE MEDIÁTICO // ESCALADA',
+              title: 'Filtrar a la prensa los expedientes reservados del Jefe de Gabinete para neutralizarlo',
+              desc: 'Desata una guerra abierta de filtraciones en plena cumbre internacional.',
+              timeDelta: -25,
+              cohesionDelta: -20,
+              credibilityDelta: -25,
+              ok: false,
+              styleTag: 'shadow',
+              analysis: 'La guerra burocrática abierta destruye la Credibilidad Internacional del Estado ante todos los observadores.'
+            }
+          ]
+        },
+        {
+          id: 2,
+          heading: 'Ronda 3.2: Arquitectura Final del Tratado del Corredor Norte',
+          brief: 'Quedan minutos para el cierre de la cumbre. Ambas delegaciones aceptan el equilibrio entre suministro energético y verificación mutua, pero debes elegir el instrumento jurídico de cierre.',
+          options: [
+            {
+              tag: 'ARQUITECTURA DE DOS NIVELES // RATIFICABLE',
+              title: 'Tratado Marco con Protocolo de Inspección Simétrica y Cláusula de Ratificación Senatorial Escalonada',
+              desc: 'Garantiza suministro energético inmediato de fase 1 mientras el Senado verifica el cumplimiento recíproco antes de la fase 2.',
+              timeDelta: +20,
+              cohesionDelta: +10,
+              credibilityDelta: +15,
+              ok: true,
+              styleTag: 'balanced',
+              analysis: 'Cierre magistral: Diseñas un instrumento que satisface simultáneamente la urgencia geoestratégica (Nivel I) y el control democrático/parlamentario (Nivel II).'
+            },
+            {
+              tag: 'OPACIDAD EJECUTIVA // RIESGO CONSTITUCIONAL',
+              title: 'Memorando Ejecutivo Secreto eludiendo por completo la revisión del Senado',
+              desc: 'Permite firmar hoy mismo sin debate parlamentario, pero carece de blindaje jurídico ante un cambio político.',
+              timeDelta: -10,
+              cohesionDelta: -5,
+              credibilityDelta: -20,
+              ok: false,
+              styleTag: 'shadow',
+              analysis: 'Eludir el Nivel II mediante acuerdos secretos genera fragilidad estructural: un tratado sin respaldo doméstico es vulnerable a ser revocado.'
+            },
+            {
+              tag: 'RIGIDEZ MAXIMALISTA // SIN ACUERDO',
+              title: 'Posponer la firma indefinidamente exigiendo concesiones unilaterales adicionales',
+              desc: 'Evita cualquier crítica interna hoy, pero deja al país sin suministro energético para el invierno.',
+              timeDelta: -20,
+              cohesionDelta: -10,
+              credibilityDelta: -15,
+              ok: false,
+              styleTag: 'rigid',
+              analysis: 'La incapacidad de cerrar dentro del Win-Set convierte la cautela institucional en parálisis estratégica.'
+            }
+          ]
+        }
+      ];
+
+      /* ==========================================================================
+         ESTADO DE LA PARTIDA
+         ========================================================================== */
+      const state = {
+        stage: 0, // 0=Briefing, 1=L1, 2=L2, 3=L3, 4=Final
+        timeRemaining: 200,
+        timerId: null,
+        cohesion: 70,
+        credibility: 70,
+        errors: 0,
+        hintsUsed: 0,
+        l1Solved: false,
+        l2SceneIdx: 0,
+        l2SelectedFormal: null,
+        l2SelectedInformal: null,
+        l2SceneDone: false,
+        l3RoundIdx: 0,
+        styleVotes: { balanced: 0, shadow: 0, rigid: 0 },
+        breakdownLogs: []
+      };
+
+      /* ==========================================================================
+         REFERENCIAS DOM
+         ========================================================================== */
+      const el = {
+        hudPanel: document.getElementById('hudPanel'),
+        hudStageRank: document.getElementById('hudStageRank'),
+        hudClock: document.getElementById('hudClock'),
+        hudDelta: document.getElementById('hudDelta'),
+        cohesionBar: document.getElementById('cohesionBar'),
+        cohesionVal: document.getElementById('cohesionVal'),
+        credibilityBar: document.getElementById('credibilityBar'),
+        credibilityVal: document.getElementById('credibilityVal'),
+        btnRequestIntel: document.getElementById('btnRequestIntel'),
+
+        viewBriefing: document.getElementById('viewBriefing'),
+        viewLevel1: document.getElementById('viewLevel1'),
+        viewLevel2: document.getElementById('viewLevel2'),
+        viewLevel3: document.getElementById('viewLevel3'),
+        viewFinal: document.getElementById('viewFinal'),
+
+        recordStrip: document.getElementById('recordStrip'),
+        savedBestRank: document.getElementById('savedBestRank'),
+        savedBestTime: document.getElementById('savedBestTime'),
+        btnStartGame: document.getElementById('btnStartGame'),
+
+        btnVerifyL1: document.getElementById('btnVerifyL1'),
+        btnGoL2: document.getElementById('btnGoL2'),
+        l1Feedback: document.getElementById('l1Feedback'),
+
+        l2SceneHeader: document.getElementById('l2SceneHeader'),
+        formalOptionsList: document.getElementById('formalOptionsList'),
+        informalOptionsList: document.getElementById('informalOptionsList'),
+        l2Feedback: document.getElementById('l2Feedback'),
+        btnVerifyL2: document.getElementById('btnVerifyL2'),
+        btnNextL2Scene: document.getElementById('btnNextL2Scene'),
+        btnGoL3: document.getElementById('btnGoL3'),
+
+        l3RoundContainer: document.getElementById('l3RoundContainer'),
+        l3Feedback: document.getElementById('l3Feedback'),
+        btnFinishGame: document.getElementById('btnFinishGame'),
+
+        finalRankOutput: document.getElementById('finalRankOutput'),
+        finalArchetypeBadge: document.getElementById('finalArchetypeBadge'),
+        finalDoctrineNarrative: document.getElementById('finalDoctrineNarrative'),
+        resTime: document.getElementById('resTime'),
+        resCohesion: document.getElementById('resCohesion'),
+        resCredibility: document.getElementById('resCredibility'),
+        resBreakdownList: document.getElementById('resBreakdownList'),
+        btnRestartGame: document.getElementById('btnRestartGame'),
+        btnCopyReport: document.getElementById('btnCopyReport'),
+        copyStatus: document.getElementById('copyStatus'),
+
+        intelModal: document.getElementById('intelModal'),
+        intelModalText: document.getElementById('intelModalText'),
+        btnCloseIntelModal: document.getElementById('btnCloseIntelModal'),
+
+        glossaryModal: document.getElementById('glossaryModal'),
+        btnOpenGlossary: document.getElementById('btnOpenGlossary'),
+        btnCloseGlossaryModal: document.getElementById('btnCloseGlossaryModal')
+      };
+
+      /* ==========================================================================
+         FUNCIONES DE TIEMPO, MÉTRICAS Y RANGO
+         ========================================================================== */
+      function formatClock(sec) {
+        const safe = Math.max(0, Math.floor(sec));
+        const m = String(Math.floor(safe / 60)).padStart(2, '0');
+        const s = String(safe % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
+
+      function getCurrentRank() {
+        if (state.timeRemaining <= 0 || state.cohesion <= 15 || state.credibility <= 15) {
+          return 'Agregado Junior';
+        }
+        if (
+          state.stage >= 3 &&
+          state.timeRemaining >= 155 &&
+          state.errors === 0 &&
+          state.cohesion >= 80 &&
+          state.credibility >= 80
+        ) {
+          return 'Embajador Plenipotenciario';
+        }
+        if (state.stage >= 2 && state.timeRemaining >= 105 && state.errors <= 1) {
+          return 'Consejero de Estado';
+        }
+        if (state.stage >= 2 || state.timeRemaining >= 60) {
+          return 'Oficial de Enlace Senior';
+        }
+        return 'Agregado Junior';
+      }
+
+      function flashTimeDelta(delta) {
+        const pill = el.hudDelta;
+        pill.textContent = delta > 0 ? `+${delta}s` : `${delta}s`;
+        pill.className = `delta-pill show ${delta > 0 ? 'plus' : 'minus'}`;
+        clearTimeout(pill._t);
+        pill._t = setTimeout(() => pill.classList.remove('show'), 2200);
+      }
+
+      function modifyMetrics({ time = 0, cohesion = 0, credibility = 0 }) {
+        if (time !== 0) {
+          state.timeRemaining = Math.max(0, state.timeRemaining + time);
+          flashTimeDelta(time);
+        }
+        state.cohesion = Math.max(0, Math.min(100, state.cohesion + cohesion));
+        state.credibility = Math.max(0, Math.min(100, state.credibility + credibility));
+        refreshHUD();
+
+        if (state.stage >= 1 && state.stage <= 3) {
+          if (state.timeRemaining === 0 || state.cohesion === 0 || state.credibility === 0) {
+            concludeMission(true);
+          }
+        }
+      }
+
+      function refreshHUD() {
+        if (state.stage >= 1 && state.stage <= 3) {
+          el.hudPanel.hidden = false;
+          el.hudStageRank.textContent = `Nivel ${state.stage}/3 • ${getCurrentRank()}`;
+          el.hudClock.textContent = formatClock(state.timeRemaining);
+
+          el.hudClock.classList.remove('is-warn', 'is-crit');
+          if (state.timeRemaining <= 35) {
+            el.hudClock.classList.add('is-crit');
+          } else if (state.timeRemaining <= 75) {
+            el.hudClock.classList.add('is-warn');
+          }
+
+          el.cohesionBar.style.width = `${state.cohesion}%`;
+          el.cohesionBar.style.backgroundColor =
+            state.cohesion <= 30 ? 'var(--status-danger)' : state.cohesion <= 55 ? 'var(--status-warn)' : 'var(--brand-green-mid)';
+          el.cohesionVal.textContent = `${state.cohesion}%`;
+
+          el.credibilityBar.style.width = `${state.credibility}%`;
+          el.credibilityBar.style.backgroundColor =
+            state.credibility <= 30 ? 'var(--status-danger)' : state.credibility <= 55 ? 'var(--status-warn)' : 'var(--brand-blue-mid)';
+          el.credibilityVal.textContent = `${state.credibility}%`;
+        } else {
+          el.hudPanel.hidden = true;
+        }
+      }
+
+      function startClock() {
+        stopClock();
+        state.timerId = setInterval(() => {
+          if (state.timeRemaining > 0) {
+            state.timeRemaining -= 1;
+            refreshHUD();
+          }
+          if (state.timeRemaining <= 0) {
+            concludeMission(true);
+          }
+        }, 1000);
+      }
+
+      function stopClock() {
+        if (state.timerId) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function loadRecord() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.rank) {
+            el.recordStrip.hidden = false;
+            el.savedBestRank.textContent = parsed.rank;
+            el.savedBestTime.textContent = formatClock(parsed.timeRemaining || 0);
+          }
+        } catch (err) {
+          console.warn('No se pudo leer localStorage:', err);
+        }
+      }
+
+      function saveRecord(rank, timeRemaining) {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const prev = raw ? JSON.parse(raw) : null;
+          if (!prev || timeRemaining >= (prev.timeRemaining || 0)) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              rank,
+              timeRemaining,
+              updatedAt: new Date().toISOString()
+            }));
+          }
+        } catch (err) {
+          console.warn('No se pudo guardar localStorage:', err);
+        }
+      }
+
+      function switchView(stageNum) {
+        state.stage = stageNum;
+        el.viewBriefing.hidden = stageNum !== 0;
+        el.viewLevel1.hidden = stageNum !== 1;
+        el.viewLevel2.hidden = stageNum !== 2;
+        el.viewLevel3.hidden = stageNum !== 3;
+        el.viewFinal.hidden = stageNum !== 4;
+        refreshHUD();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showDoctrineBox(boxEl, isError, heading, paragraph) {
+        boxEl.hidden = false;
+        boxEl.classList.toggle('is-error', isError);
+        boxEl.innerHTML = `<h4>${heading}</h4><p>${paragraph}</p>`;
+      }
+
+      /* ==========================================================================
+         NIVEL 1: TABLERO DE DOS NIVELES (PUTNAM)
+         ========================================================================== */
+      function verifyLevel1() {
+        if (state.l1Solved) return;
+
+        const selects = ['vecA', 'vecB', 'vecC', 'vecD'].map((id) => document.getElementById(id));
+        const selectedWinset = document.querySelector('input[name="winsetChoice"]:checked');
+
+        if (selects.some((s) => !s.value) || !selectedWinset) {
+          showDoctrineBox(
+            el.l1Feedback,
+            true,
+            'Diagnóstico Incompleto',
+            'Debes clasificar los 4 extractos confidenciales y seleccionar una Zona de Acuerdo Posible (Win-Set) antes de abrir la sesión.'
+          );
+          return;
+        }
+
+        let vectorHits = 0;
+        selects.forEach((s) => {
+          s.classList.remove('is-ok', 'is-err');
+          if (s.value === s.dataset.expected) {
+            s.classList.add('is-ok');
+            vectorHits += 1;
+          } else {
+            s.classList.add('is-err');
+          }
+        });
+
+        const winsetCorrect = selectedWinset.value === 'B';
+
+        if (vectorHits === 4 && winsetCorrect) {
+          state.l1Solved = true;
+          selects.forEach((s) => { s.disabled = true; });
+          document.querySelectorAll('input[name="winsetChoice"]').forEach((r) => { r.disabled = true; });
+          el.btnVerifyL1.hidden = true;
+          el.btnGoL2.hidden = false;
+
+          state.styleVotes.balanced += 1;
+          state.breakdownLogs.push('Nivel 1 (Tablero de Dos Niveles): Clasificación exacta de vectores Nivel I/II y delimitación óptima del Win-Set.');
+          modifyMetrics({ time: +30, cohesion: +5, credibility: +5 });
+
+          showDoctrineBox(
+            el.l1Feedback,
+            false,
+            'Tablero de Dos Niveles Validado (+30s de Anticipación Estratégica)',
+            'Has distinguido con precisión las necesidades estructurales (Nivel I) de las restricciones parlamentarias (Nivel II), aislando tanto la ambición burocrática interna (Allison) como el señuelo mediático. La Opción B maximiza el Win-Set ratificable.'
+          );
+        } else {
+          state.errors += 1;
+          modifyMetrics({ time: -20, cohesion: -5, credibility: -5 });
+          showDoctrineBox(
+            el.l1Feedback,
+            true,
+            `Desajuste en el Mapa de Presiones (-20s) — ${vectorHits}/4 vectores y Win-Set ${winsetCorrect ? 'correcto' : 'inviable'}`,
+            'Revisa qué extracto proviene del aparato legislativo interno (Nivel II), cuál obedece a ambición ministerial interna y qué fórmula permite ratificar el tratado sin desarme unilateral.'
+          );
+        }
+      }
+
+      /* ==========================================================================
+         NIVEL 2: DANZA EN LOS SALONES DE RECEPCIÓN
+         ========================================================================== */
+      function renderLevel2Scene() {
+        const scene = LEVEL2_SCENES[state.l2SceneIdx];
+        if (!scene) return;
+
+        state.l2SelectedFormal = null;
+        state.l2SelectedInformal = null;
+        state.l2SceneDone = false;
+
+        el.l2Feedback.hidden = true;
+        el.btnVerifyL2.hidden = false;
+        el.btnNextL2Scene.hidden = true;
+        el.btnGoL3.hidden = true;
+
+        el.l2SceneHeader.innerHTML = `
+          <h3>${scene.title}</h3>
+          <p style="font-size: 0.9rem; color: var(--ink-secondary);">${scene.context}</p>
+        `;
+
+        el.formalOptionsList.innerHTML = scene.formalOptions.map((opt) => `
+          <button type="button" class="track-choice-btn" data-track="formal" data-id="${opt.id}" aria-pressed="false">
+            <strong>${opt.title}</strong>
+            <span>${opt.desc}</span>
+          </button>
+        `).join('');
+
+        el.informalOptionsList.innerHTML = scene.informalOptions.map((opt) => `
+          <button type="button" class="track-choice-btn" data-track="informal" data-id="${opt.id}" aria-pressed="false">
+            <strong>${opt.title}</strong>
+            <span>${opt.desc}</span>
+          </button>
+        `).join('');
+
+        document.querySelectorAll('.track-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (state.l2SceneDone) return;
+            const track = btn.dataset.track;
+            document.querySelectorAll(`.track-choice-btn[data-track="${track}"]`).forEach((b) => {
+              b.setAttribute('aria-pressed', 'false');
+            });
+            btn.setAttribute('aria-pressed', 'true');
+            if (track === 'formal') state.l2SelectedFormal = btn.dataset.id;
+            if (track === 'informal') state.l2SelectedInformal = btn.dataset.id;
+          });
+        });
+      }
+
+      function verifyLevel2Scene() {
+        if (state.l2SceneDone) return;
+
+        if (!state.l2SelectedFormal || !state.l2SelectedInformal) {
+          showDoctrineBox(
+            el.l2Feedback,
+            true,
+            'Sincronización Incompleta',
+            'Debes elegir una acción en la Pista A (Poder Formal) y una acción coordinada en la Pista B (Poder Informal).'
+          );
+          return;
+        }
+
+        const scene = LEVEL2_SCENES[state.l2SceneIdx];
+        const result = scene.evaluate(state.l2SelectedFormal, state.l2SelectedInformal);
+        state.l2SceneDone = true;
+
+        document.querySelectorAll('.track-choice-btn').forEach((b) => {
+          b.disabled = true;
+          b.style.opacity = '0.78';
+        });
+
+        state.styleVotes[result.styleTag] += 1;
+        if (!result.ok) state.errors += 1;
+        state.breakdownLogs.push(`${scene.title}: ${result.ok ? 'Sincronización efectiva' : 'Fricción asimétrica'}.`);
+
+        modifyMetrics({
+          time: result.timeDelta,
+          cohesion: result.cohesionDelta,
+          credibility: result.credibilityDelta
+        });
+
+        showDoctrineBox(el.l2Feedback, !result.ok, result.title, result.body);
+
+        if (state.timeRemaining <= 0 || state.cohesion <= 0 || state.credibility <= 0) return;
+
+        el.btnVerifyL2.hidden = true;
+        if (state.l2SceneIdx < LEVEL2_SCENES.length - 1) {
+          el.btnNextL2Scene.hidden = false;
+        } else {
+          el.btnGoL3.hidden = false;
+        }
+      }
+
+      /* ==========================================================================
+         NIVEL 3: CRISIS EN TIEMPO REAL
+         ========================================================================== */
+      function renderLevel3Round() {
+        const round = LEVEL3_ROUNDS[state.l3RoundIdx];
+        if (!round) return;
+
+        el.l3Feedback.hidden = true;
+        el.btnFinishGame.hidden = true;
+
+        el.l3RoundContainer.innerHTML = `
+          <div class="crisis-brief">
+            <h3>${round.heading}</h3>
+            <p style="font-size: 0.92rem; color: var(--ink-secondary);">${round.brief}</p>
+          </div>
+          <div class="crisis-choices">
+            ${round.options.map((opt, i) => `
+              <button type="button" class="crisis-choice-card" data-idx="${i}">
+                <span class="tag-pill" style="align-self:flex-start;">${opt.tag}</span>
+                <strong>${opt.title}</strong>
+                <p>${opt.desc}</p>
+              </button>
+            `).join('')}
+          </div>
+        `;
+
+        el.l3RoundContainer.querySelectorAll('.crisis-choice-card').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const opt = round.options[Number(btn.dataset.idx)];
+            handleLevel3Choice(round, opt);
+          });
+        });
+      }
+
+      function handleLevel3Choice(round, opt) {
+        el.l3RoundContainer.querySelectorAll('.crisis-choice-card').forEach((b) => {
+          b.disabled = true;
+          b.style.opacity = '0.75';
+          b.style.cursor = 'default';
+        });
+
+        state.styleVotes[opt.styleTag] += 1;
+        if (!opt.ok) state.errors += 1;
+        state.breakdownLogs.push(`${round.heading}: ${opt.ok ? 'Resolución estratégica' : 'Desgaste político'}.`);
+
+        modifyMetrics({
+          time: opt.timeDelta,
+          cohesion: opt.cohesionDelta,
+          credibility: opt.credibilityDelta
+        });
+
+        showDoctrineBox(
+          el.l3Feedback,
+          !opt.ok,
+          `${opt.ok ? 'Contención Exitosa' : 'Coste Estratégico'} (${opt.timeDelta > 0 ? '+' : ''}${opt.timeDelta}s)`,
+          opt.analysis
+        );
+
+        if (state.timeRemaining <= 0 || state.cohesion <= 0 || state.credibility <= 0) return;
+
+        if (state.l3RoundIdx < LEVEL3_ROUNDS.length - 1) {
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'btn btn-secondary';
+          nextBtn.textContent = 'Avanzar a Ronda 3.2 (Firma del Tratado) →';
+          nextBtn.addEventListener('click', () => {
+            state.l3RoundIdx += 1;
+            renderLevel3Round();
+          });
+          el.l3Feedback.appendChild(nextBtn);
+        } else {
+          el.btnFinishGame.hidden = false;
+        }
+      }
+
+      /* ==========================================================================
+         EVALUACIÓN FINAL Y ARQUETIPOS FPA
+         ========================================================================== */
+      function determineLeadershipProfile() {
+        const { balanced, shadow, rigid } = state.styleVotes;
+        if (balanced >= shadow && balanced >= rigid) {
+          return {
+            label: 'Perfil FPA: Equilibrista de Dos Niveles (Putnam)',
+            narrative:
+              'Has demostrado dominio superior de la diplomacia contemporánea: supiste proyectar legitimidad institucional en la mesa formal mientras empleabas la influencia informal para ampliar el Win-Set sin fracturar la cohesión doméstica.'
+          };
+        }
+        if (shadow > rigid) {
+          return {
+            label: 'Perfil FPA: Operador en la Sombra (Maquiavelismo Táctico)',
+            narrative:
+              'Privilegiaste las maniobras reservadas y la discreción sobre las garantías institucionales. Aunque útil para destrabar bloqueos inmediatos, el exceso de opacidad tiende a erosionar la legitimidad parlamentaria en el Nivel II.'
+          };
+        }
+        return {
+          label: 'Perfil FPA: Institucionalista Rígido (Legalismo Formal)',
+          narrative:
+            'Aferrado estrictamente al protocolo y a las declaraciones públicas, protegiste las formas oficiales pero subestimaste el valor de los canales informales para amortiguar los costes de audiencia de la contraparte.'
+        };
+      }
+
+      function concludeMission(failedByCollapse = false) {
+        stopClock();
+        switchView(4);
+
+        const rank = failedByCollapse ? 'Agregado Junior' : getCurrentRank();
+        const profile = determineLeadershipProfile();
+
+        el.finalRankOutput.textContent = rank;
+        el.finalArchetypeBadge.textContent = profile.label;
+        el.resTime.textContent = formatClock(state.timeRemaining);
+        el.resCohesion.textContent = `${state.cohesion}%`;
+        el.resCredibility.textContent = `${state.credibility}%`;
+
+        if (failedByCollapse) {
+          el.finalDoctrineNarrative.textContent =
+            'La operación sufrió un colapso crítico (agotamiento del margen táctico, ruptura del binomio o pérdida de credibilidad internacional) antes de asegurar la ratificación del Tratado del Corredor Norte. Revisa el glosario FPA y reintenta la cumbre.';
+        } else {
+          el.finalDoctrineNarrative.textContent = profile.narrative;
+          saveRecord(rank, state.timeRemaining);
+        }
+
+        el.resBreakdownList.innerHTML = state.breakdownLogs.length
+          ? state.breakdownLogs.map((item) => `<li>${item}</li>`).join('')
+          : '<li>Expediente cerrado prematuramente por colapso de indicadores.</li>';
+      }
+
+      /* ==========================================================================
+         REINICIO Y EVENTOS
+         ========================================================================== */
+      function resetAndStart() {
+        state.timeRemaining = 200;
+        state.cohesion = 70;
+        state.credibility = 70;
+        state.errors = 0;
+        state.hintsUsed = 0;
+        state.l1Solved = false;
+        state.l2SceneIdx = 0;
+        state.l2SelectedFormal = null;
+        state.l2SelectedInformal = null;
+        state.l2SceneDone = false;
+        state.l3RoundIdx = 0;
+        state.styleVotes = { balanced: 0, shadow: 0, rigid: 0 };
+        state.breakdownLogs = [];
+
+        // Reset Nivel 1
+        ['vecA', 'vecB', 'vecC', 'vecD'].forEach((id) => {
+          const s = document.getElementById(id);
+          s.value = '';
+          s.disabled = false;
+          s.classList.remove('is-ok', 'is-err');
+        });
+        document.querySelectorAll('input[name="winsetChoice"]').forEach((r) => {
+          r.checked = false;
+          r.disabled = false;
+        });
+        el.l1Feedback.hidden = true;
+        el.btnVerifyL1.hidden = false;
+        el.btnGoL2.hidden = true;
+
+        // Preparar Nivel 2 y 3
+        renderLevel2Scene();
+        renderLevel3Round();
+        el.copyStatus.textContent = '';
+
+        switchView(1);
+        startClock();
+      }
+
+      el.btnStartGame.addEventListener('click', resetAndStart);
+      el.btnVerifyL1.addEventListener('click', verifyLevel1);
+      el.btnGoL2.addEventListener('click', () => {
+        renderLevel2Scene();
+        switchView(2);
+      });
+
+      el.btnVerifyL2.addEventListener('click', verifyLevel2Scene);
+      el.btnNextL2Scene.addEventListener('click', () => {
+        state.l2SceneIdx += 1;
+        renderLevel2Scene();
+      });
+      el.btnGoL3.addEventListener('click', () => {
+        renderLevel3Round();
+        switchView(3);
+      });
+
+      el.btnFinishGame.addEventListener('click', () => concludeMission(false));
+      el.btnRestartGame.addEventListener('click', () => {
+        loadRecord();
+        resetAndStart();
+      });
+
+      // Modales Nativos <dialog>
+      el.btnRequestIntel.addEventListener('click', () => {
+        const hint = INTEL_HINTS[state.stage] || 'Analiza la interacción entre el Nivel I internacional y el Nivel II doméstico.';
+        state.hintsUsed += 1;
+        modifyMetrics({ time: -15 });
+        el.intelModalText.textContent = hint;
+        if (typeof el.intelModal.showModal === 'function') {
+          el.intelModal.showModal();
+        }
+      });
+
+      el.btnCloseIntelModal.addEventListener('click', () => el.intelModal.close());
+
+      el.btnOpenGlossary.addEventListener('click', () => {
+        if (typeof el.glossaryModal.showModal === 'function') {
+          el.glossaryModal.showModal();
+        }
+      });
+
+      el.btnCloseGlossaryModal.addEventListener('click', () => el.glossaryModal.close());
+
+      // Copiar dictamen al portapapeles
+      el.btnCopyReport.addEventListener('click', () => {
+        const report = [
+          'VISIÓN Y FÓRMULA — THE GAME OF SPOUSES & POWER',
+          `Rango alcanzado: ${el.finalRankOutput.textContent}`,
+          `${el.finalArchetypeBadge.textContent}`,
+          `Anticipación restante: ${el.resTime.textContent}`,
+          `Cohesión del Binomio: ${el.resCohesion.textContent}`,
+          `Credibilidad Internacional: ${el.resCredibility.textContent}`
+        ].join('\n');
+
+        const area = document.createElement('textarea');
+        area.value = report;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand('copy');
+          el.copyStatus.textContent = 'Dictamen copiado al portapapeles.';
+        } catch (err) {
+          el.copyStatus.textContent = 'No se pudo copiar automáticamente.';
+        }
+        document.body.removeChild(area);
+      });
+
+      // Inicializar récord guardado
+      loadRecord();
+    })();
+  </script>
+</body>
+</html>
